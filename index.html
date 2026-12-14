@@ -7,98 +7,91 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <button id = "Start">Start</button>
+    <button id = "paper">Paper</button>
+    <button id = scissor>Scissor</button>
+    <div id = "blank"></div>
     <script>
+        let start = document.querySelector("#Start");
+        let paper = document.querySelector("#paper");
+        let scissor = document.querySelector("#scissor");
+        let blank = document.querySelector("#blank");
+        start.addEventListener("click",function(){
+            playGame();
+        });
+          // Create getComputerChoice
+
+        function getComputerChoice() {
+                const randomLabel = Math.floor(Math.random() * 3);
+                let compChoice;
+                if (randomLabel === 0) {
+                    compChoice = "rock";
+                }
+
+                else if (randomLabel === 1) {
+                    compChoice = "paper";
+                }
+
+                else {
+                    compChoice = "scissors";
+                }
+
+                return compChoice;
+            }
+
+        // Create getHumanChoice
+
+        function getHumanChoice() {
+            const userChoice = prompt("Choose rock, paper, or scissors: ");
+            return userChoice.toLowerCase().trim();
+        }
         function playGame() {
+
+            // Keep Track of the players' score
+
+            let humanScore = 0;
+            let computerScore = 0;
+            let tie = 0
+
+            // One Round
+
             function playRound(humanChoice, computerChoice) {
+
                 if (humanChoice === computerChoice) {
-                    console.log("It's a tie! Both of you chose " + computerChoice + ".")
-                } else {
-                    switch (computerChoice) {
-                        case "rock":
-                            switch (humanChoice) {
-                                case "paper":
-                                    console.log("You win! Paper beats rock.")
-                                    humanScore += 1;
-                                    break;
+                    tie++;
+                }
 
-                                case "scissors":
-                                    console.log("You lose! Rock beats scissors.")
-                                    computerScore += 1;
-                                    break;
-                            }
-                            break;
+                else if ((humanChoice === "rock" && computerChoice === "scissors") || (humanChoice === "paper" && computerChoice === "rock") || (humanChoice === "scissors" && computerChoice === "paper")) {
+                    humanScore++;
+                }
 
-                        case "paper":
-                            switch (humanChoice) {
-                                case "rock":
-                                    console.log("You lose! Paper beats rock.")
-                                    computerScore += 1;
-                                    break;
+                else {
+                
+                    computerScore++;
+                }
+                blank.textContent = `You have ${tie} tie.`;
+                blank.append(` Score - You: ${humanScore} | Computer: ${computerScore}`);
+            }
+            for (i = 0 ; i < 100 ; i++){
+               playRound(getHumanChoice(),getComputerChoice());
+               if (humanScore == 5 || computerScore == 5){
+                break;
+               }
+            }
+ 
+            if(humanScore === computerScore){
+                blank.append(" It's a tie!");
+           }
 
-                                case "scissors":
-                                    console.log("You win! Scissors beat paper.")
-                                    humanScore += 1;
-                                    break;
-                            }
-                            break;
+            else if(humanScore > computerScore){
+                blank.append(" You Won!");
+           }
 
-                                case "scissors":
-                                      switch (humanChoice) {
-                                          case "rock":
-                                              console.log("You win! Rock beats scissors.")
-                                              humanScore += 1;
-                                              break;
-
-                                          case "paper":
-                                              console.log("You lose! Paper beats rock.")
-                                              computerScore += 1;
-                                              break;
-                                      }
-                                      break;
-                              }
-                          }
-                      }
-
-              let humanScore = 0
-              let computerScore = 0
-
-              
-              const humanChoice = getHumanChoice()
-              const computerChoice = getComputerChoice()
-
-              playRound(humanChoice, computerChoice)
-
-              console.log("Current Score: H " + humanScore + ", J " + computerScore)
-              
-
-              if (humanScore == computerScore) {
-                  console.log("The game ends in a tie!")
-              } else if (humanScore > computerScore) {
-                  console.log("The human wins the game!")
-              } else {
-                  console.log("Javascript wins the game!")
-              }
-          }
-
-          function getComputerChoice() {
-              switch (Math.round(Math.random() * 2)) { // Random int in range of [0, 2]
-                  case 0:
-                      return "rock"
-
-                  case 1:
-                      return "paper"
-
-                  case 2:
-                      return "scissors"
-              }
-          }
-
-          function getHumanChoice() {
-              return prompt("Choose: Rock, paper os scissors?")
-          }
-
-          playGame()  
+            else{
+               blank.append(" You lost!");
+           }
+        }
+        
 
     </script>
     
